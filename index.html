@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日历</title>
+<link rel="stylesheet" href="styles.css">
+<script>
+  // 主题：默认浅色，只有明确选过深色才应用，避免首屏闪白
+  try {
+    if (localStorage.getItem('calendar:theme:v1') === 'dark') {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  } catch (e) {}
+</script>
+</head>
+<body>
+<div class="app">
+
+  <header class="head">
+    <div class="head-title">
+      <h1 id="title"><span class="ty" id="titleYear">2026</span><span class="slash" id="titleSlash">/</span><span class="tm" id="titleMonth">12</span></h1>
+      <p class="head-sub" id="headSub">—</p>
+    </div>
+
+    <div class="head-right">
+      <button class="theme-sw" id="themeSw" type="button" role="switch" aria-checked="false" aria-label="深色模式" title="切换浅色 / 深色">
+        <span class="ts-ico ts-sun">☀</span>
+        <span class="ts-ico ts-moon">☾</span>
+        <span class="ts-knob"></span>
+      </button>
+      <div class="nav-pill">
+        <button id="btnPrev" aria-label="上一个">‹</button>
+        <button id="btnNext" aria-label="下一个">›</button>
+      </div>
+      <button class="chip" id="btnToday" title="回到今天">
+        <span class="ico">◎</span><span>今天</span>
+      </button>
+      <button class="chip weather" id="weatherChip" title="点击刷新天气">
+        <span id="weatherIcon">🌤️</span>
+        <span id="weatherCity">定位中…</span>
+        <span id="weatherTemp"></span>
+        <span class="spin" id="weatherSpin" hidden></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button data-view="year">年</button>
+    <button data-view="month" class="active">月</button>
+    <button data-view="week">周</button>
+  </nav>
+
+  <div class="main">
+    <section class="cal">
+      <section id="viewMonth" class="view"></section>
+      <section id="viewWeek" class="view hidden"></section>
+      <section id="viewYear" class="view hidden"></section>
+    </section>
+    <aside class="almanac" id="almanac"></aside>
+  </div>
+
+  <footer class="foot">
+    <div class="foot-left" id="footLunar">—</div>
+    <button class="foot-right" id="btnRefresh" title="刷新天气">
+      <span id="footLoc">—</span>
+      <span class="refresh">↻</span>
+    </button>
+  </footer>
+
+</div>
+<script src="lib/lunar.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
